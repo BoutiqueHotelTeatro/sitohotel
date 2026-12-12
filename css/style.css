@@ -154,21 +154,25 @@ body.blocco-scroll { overflow: hidden; }
 .header-azioni { display: contents; }
 .hamburger {
   position: absolute; top: 50%; left: 1.15rem; z-index: 2;
-  display: flex; align-items: center; gap: .75rem; padding: .4rem 0;
+  display: inline-flex; align-items: center; min-height: 22px;
+  padding: 0 0 0 42px;
   transform: translateY(-50%);
   pointer-events: auto;
 }
 .hamburger span {
+  position: absolute; left: 0;
   display: block; width: 30px; height: 1px;
-  background: var(--crema); margin: 5px 0;
-  transition: transform .3s, opacity .3s;
+  background: var(--crema); margin: 0;
+  transition: width .25s, transform .25s;
 }
-.hamburger span:nth-child(3) { display: none; }
+.hamburger span:nth-child(1) { top: 3px; }
+.hamburger span:nth-child(2) { top: 10px; width: 21px; }
+.hamburger span:nth-child(3) { top: 17px; }
 .hamburger::after {
   content: "MENU"; color: var(--crema);
   font-size: .72rem; font-weight: 400; letter-spacing: .16em;
 }
-.hamburger:hover span:nth-child(2) { transform: scaleX(.7); }
+.hamburger:hover span:nth-child(2) { width: 30px; }
 
 /* ---------- Selettore lingua ---------- */
 .selettore-lingua {
