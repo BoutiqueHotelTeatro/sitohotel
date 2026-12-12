@@ -10,8 +10,10 @@
 
   /* ---------- Header: diventa "solido" allo scroll ---------- */
   const header = apriSelettore(".site-header");
+  const topbar = apriSelettore(".topbar");
   const aggiornaHeader = () => {
     if (header) header.classList.toggle("solido", window.scrollY > 40);
+    if (topbar) topbar.classList.toggle("solido", window.scrollY > 40);
   };
   aggiornaHeader();
   window.addEventListener("scroll", aggiornaHeader, { passive: true });
