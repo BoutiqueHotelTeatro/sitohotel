@@ -3,7 +3,7 @@
 Sito statico in **HTML + CSS + JavaScript puri** (nessun framework, nessuna build).
 Il layout ricalca la struttura tipica dei siti di hotel boutique: topbar con
 scorciatoie, header con logo + menu laterale (hamburger), hero a schermo intero,
-barra di prenotazione, sezioni a "capitoli" con immagine e testo alternati,
+barra di prenotazione, sezioni editoriali con immagine e testo alternati,
 banner promo, footer completo con recapiti e menu.
 
 > Tutti i testi, i nomi, i prezzi, i recapiti e le immagini sono **segnaposto
@@ -13,7 +13,7 @@ banner promo, footer completo con recapiti e menu.
 
 ```
 sito hitel/
-├── index.html          IT: home (hero, barra prenotazione, 5 capitoli, offerte, promo)
+├── index.html          IT: home (hero, barra prenotazione, 5 sezioni, offerte, promo)
 ├── chi-siamo.html      IT: storia + timeline + valori
 ├── camere.html         IT: 3 schede camere + servizi inclusi
 ├── galleria.html       IT: griglia foto con lightbox
@@ -57,7 +57,7 @@ python3 -m http.server 8000
 1. **Nome e testi** — cerca "Palazzo Cartaceo" e i testi con la nota
    "(segnaposto)" in ogni pagina e sostituiscili.
 2. **Immagini** — rimpiazza i file in `img/` con foto reali (JPEG/WebP,
-   larghezza ≥ 1600 px per hero e capitoli). Mantieni gli stessi nomi file
+   larghezza ≥ 1600 px per hero e sezioni). Mantieni gli stessi nomi file
    oppure aggiorna i riferimenti `src`.
 3. **Colori e font** — variabili in `css/style.css` (`:root`):
    `--nero`, `--rosso-scuro`, `--rosso-cupo`, `--avorio`, `--oro`,

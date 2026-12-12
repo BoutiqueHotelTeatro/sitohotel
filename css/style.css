@@ -43,7 +43,7 @@ body.blocco-scroll { overflow: hidden; }
 
 /* ---------- Utilità ---------- */
 .holder { max-width: 1180px; margin: 0 auto; }
-.sezione { padding: clamp(4rem, 9vw, 7.5rem) 1.5rem; }
+.sezione { padding: clamp(4.5rem, 8vw, 6.5rem) 1.5rem; }
 .centrato { max-width: 780px; margin: 0 auto; text-align: center; }
 .occhiello {
   font-size: .78rem;
@@ -225,7 +225,7 @@ body.blocco-scroll { overflow: hidden; }
 /* ---------- Hero home ---------- */
 .hero {
   position: relative;
-  height: 100vh; min-height: 640px;
+  height: 88vh; min-height: 620px;
   display: flex; align-items: center; justify-content: center;
   text-align: center; overflow: hidden;
 }
@@ -244,14 +244,14 @@ body.blocco-scroll { overflow: hidden; }
 .hero-titolo {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  font-size: clamp(2.8rem, 5.2vw, 4.2rem);
   line-height: 1.1;
   margin: .7rem 0;
 }
 .hero-sotto {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-size: clamp(1.05rem, 1.7vw, 1.22rem);
   color: #e6dcc8;
 }
 .hero-cta { margin-top: 2.2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
@@ -298,7 +298,7 @@ body.blocco-scroll { overflow: hidden; }
 /* ---------- Barra prenotazione ---------- */
 .barra-prenota {
   position: relative; z-index: 5;
-  margin: -3.4rem auto 0;
+  margin: -3rem auto 0;
   max-width: 1080px;
   background: #fffcf5;
   box-shadow: 0 18px 50px rgba(0, 0, 0, .18);
@@ -349,7 +349,7 @@ body.blocco-scroll { overflow: hidden; }
 .promo-chiudi:hover { color: var(--nero); }
 
 /* ---------- Capitoli (immagine + testo) ---------- */
-.capitolo { display: grid; grid-template-columns: 1fr 1fr; }
+.capitolo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 560px; }
 .capitolo-img { position: relative; overflow: hidden; min-height: 100%; }
 .capitolo-img img {
   position: absolute; inset: 0;
@@ -361,7 +361,7 @@ body.blocco-scroll { overflow: hidden; }
 .capitolo-testo {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
   gap: 1rem;
-  padding: clamp(2.8rem, 6vw, 5.5rem) clamp(1.8rem, 5vw, 5rem);
+  padding: clamp(3.2rem, 5.5vw, 5.5rem) clamp(2rem, 5vw, 5.5rem);
 }
 .capitolo-testo h2, .capitolo-testo h3 {
   font-family: var(--font-serif);
@@ -605,6 +605,7 @@ body.blocco-scroll { overflow: hidden; }
   .header-azioni .btn-piccolo { display: none; }
 }
 @media (max-width: 640px) {
+  .hero { height: 78vh; min-height: 540px; }
   .griglia-3, .griglia-2 { grid-template-columns: 1fr; }
   .galleria-griglia { grid-template-columns: 1fr 1fr; }
   .modulo { grid-template-columns: 1fr; }
