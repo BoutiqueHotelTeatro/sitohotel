@@ -188,11 +188,12 @@ body.blocco-scroll { overflow: hidden; }
   border-bottom-color: var(--oro);
 }
 .header-azioni > .btn {
-  background: #302316; border-color: #302316; color: #fff;
-  padding: .95rem 1.55rem; font-size: .7rem; letter-spacing: .16em;
+  background: var(--oro); border-color: var(--oro); color: #fff;
+  padding: .95rem 1.55rem; font-size: .7rem; font-weight: 500; letter-spacing: .16em;
   pointer-events: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
 }
-.header-azioni > .btn:hover { background: #493722; border-color: #493722; }
+.header-azioni > .btn:hover { background: var(--oro-chiaro); border-color: var(--oro-chiaro); }
 
 /* ---------- Menu laterale ---------- */
 .menu-overlay {
@@ -627,10 +628,12 @@ body.blocco-scroll { overflow: hidden; }
   .hamburger { top: 15px; left: 1rem; }
 }
 @media (max-width: 920px) {
-  .header-azioni .btn-piccolo { display: none; }
+  .header-azioni { gap: .65rem; }
+  .header-azioni > .btn { padding: .72rem .85rem; font-size: .62rem; letter-spacing: .08em; }
 }
 @media (max-width: 640px) {
   .selettore-lingua { gap: .35rem; font-size: .62rem; }
+  .header-azioni > .btn { padding: .65rem .65rem; font-size: .58rem; }
   .hero { height: 78vh; min-height: 540px; }
   .griglia-3, .griglia-2 { grid-template-columns: 1fr; }
   .galleria-griglia { grid-template-columns: 1fr 1fr; }
@@ -641,6 +644,9 @@ body.blocco-scroll { overflow: hidden; }
   .hero-interna { min-height: 380px; }
 }
 @media (max-width: 440px) {
+  .site-header .brand { display: none; }
+  .header-azioni { right: .65rem; }
+  .header-azioni > .btn { padding: .6rem .5rem; font-size: .54rem; letter-spacing: .04em; }
+  .hamburger { left: .65rem; }
   .galleria-griglia { grid-template-columns: 1fr; }
-  .brand-nome { font-size: 1.15rem; }
 }
