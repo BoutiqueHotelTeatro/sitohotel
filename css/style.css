@@ -151,10 +151,11 @@ body.blocco-scroll { overflow: hidden; }
   color: var(--oro-chiaro);
   margin-top: .15rem;
 }
-.header-azioni { position: absolute; top: 50%; right: 1.7rem; display: flex; align-items: center; gap: 1.2rem; transform: translateY(-50%); }
+.header-azioni { display: contents; }
 .hamburger {
-  position: fixed; top: 22px; left: 1.15rem; z-index: 2;
+  position: absolute; top: 50%; left: 1.15rem; z-index: 2;
   display: flex; align-items: center; gap: .75rem; padding: .4rem 0;
+  transform: translateY(-50%);
   pointer-events: auto;
 }
 .hamburger span {
@@ -171,9 +172,11 @@ body.blocco-scroll { overflow: hidden; }
 
 /* ---------- Selettore lingua ---------- */
 .selettore-lingua {
+  position: absolute; top: 50%; right: 13.5rem;
   display: flex; align-items: baseline; gap: .55rem;
   font-family: var(--font-sans);
   font-size: .72rem; letter-spacing: .14em;
+  transform: translateY(-50%);
   pointer-events: auto;
 }
 .selettore-lingua a {
@@ -188,6 +191,8 @@ body.blocco-scroll { overflow: hidden; }
   border-bottom-color: var(--oro);
 }
 .header-azioni > .btn {
+  position: absolute; top: 50%; right: 1.7rem;
+  transform: translateY(-50%);
   background: var(--oro); border-color: var(--oro); color: #fff;
   padding: .95rem 1.55rem; font-size: .7rem; font-weight: 500; letter-spacing: .16em;
   pointer-events: auto;
@@ -624,15 +629,16 @@ body.blocco-scroll { overflow: hidden; }
   }
   .brand-nome { font-size: 1.05rem; }
   .brand-sotto { font-size: .52rem; }
-  .header-azioni { right: 1.2rem; }
-  .hamburger { top: 15px; left: 1rem; }
+  .hamburger { left: 1rem; }
+  .selettore-lingua { right: 13.5rem; }
+  .header-azioni > .btn { right: 1.2rem; }
 }
 @media (max-width: 920px) {
-  .header-azioni { gap: .65rem; }
+  .selettore-lingua { right: 9.5rem; }
   .header-azioni > .btn { padding: .72rem .85rem; font-size: .62rem; letter-spacing: .08em; }
 }
 @media (max-width: 640px) {
-  .selettore-lingua { gap: .35rem; font-size: .62rem; }
+  .selettore-lingua { right: 7.5rem; gap: .35rem; font-size: .62rem; }
   .header-azioni > .btn { padding: .65rem .65rem; font-size: .58rem; }
   .hero { height: 78vh; min-height: 540px; }
   .griglia-3, .griglia-2 { grid-template-columns: 1fr; }
@@ -645,7 +651,8 @@ body.blocco-scroll { overflow: hidden; }
 }
 @media (max-width: 440px) {
   .site-header .brand { display: none; }
-  .header-azioni { right: .65rem; }
+  .selettore-lingua { right: 7rem; }
+  .header-azioni > .btn { right: .65rem; }
   .header-azioni > .btn { padding: .6rem .5rem; font-size: .54rem; letter-spacing: .04em; }
   .hamburger { left: .65rem; }
   .galleria-griglia { grid-template-columns: 1fr; }
