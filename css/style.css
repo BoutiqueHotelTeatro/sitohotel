@@ -252,8 +252,7 @@ body.blocco-scroll { overflow: hidden; }
 .hero {
   position: relative;
   height: 88vh; min-height: 620px;
-  display: flex; align-items: center; justify-content: center;
-  text-align: center; overflow: hidden;
+  overflow: hidden;
 }
 .hero-img {
   position: absolute; inset: 0;
@@ -264,36 +263,9 @@ body.blocco-scroll { overflow: hidden; }
 .hero::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10, 8, 9, .58), rgba(10, 8, 9, .3) 45%, rgba(10, 8, 9, .68));
-}
-.hero-contenuto { position: relative; z-index: 2; color: var(--crema); padding: 0 1.5rem; }
-.hero-titolo {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(2.8rem, 5.2vw, 4.2rem);
-  line-height: 1.1;
-  margin: .7rem 0;
-}
-.hero-sotto {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.05rem, 1.7vw, 1.22rem);
-  color: #e6dcc8;
-}
-.hero-cta { margin-top: 2.2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.scroll-giu {
-  position: absolute; bottom: 1.8rem; left: 50%; transform: translateX(-50%);
-  z-index: 2; color: var(--crema);
-  font-size: .66rem; letter-spacing: .32em; text-transform: uppercase;
-  display: flex; flex-direction: column; align-items: center; gap: .7rem;
-}
-.scroll-giu::after {
-  content: ""; width: 1px; height: 54px;
-  background: linear-gradient(var(--crema), transparent);
-  animation: discesa 2.2s ease-in-out infinite;
+  background: linear-gradient(180deg, rgba(10, 8, 9, .22), transparent 42%);
 }
 @keyframes zoom-lento { from { transform: scale(1.12); } to { transform: scale(1); } }
-@keyframes discesa { 0% { transform: scaleY(0); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: top; } 56% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 /* ---------- Hero pagine interne ---------- */
 .hero-interna {
@@ -609,7 +581,6 @@ body.blocco-scroll { overflow: hidden; }
   html { scroll-behavior: auto; }
   .animato { opacity: 1; transform: none; transition: none; }
   .hero-img { animation: none; }
-  .scroll-giu::after { animation: none; }
 }
 
 /* ---------- Responsive ---------- */
