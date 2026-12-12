@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palazzo Cartaceo — Boutique Hotel nel centro storico</title>
+  <meta name="description" content="Palazzo Cartaceo, boutique hotel in un palazzo d'epoca: camere luminose, spa, esperienze e offerte sul territorio. Sito dimostrativo con contenuti segnaposto.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="alternate" hreflang="it" href="index.html">
+  <link rel="alternate" hreflang="pt-PT" href="pt/index.html">
+  <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+</head>
+<body>
+<a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
+
+<div class="topbar">
+  <nav class="topbar-nav holder" aria-label="Scorciatoie">
+    <a href="camere.html">Camere</a>
+    <a href="galleria.html">Galleria</a>
+    <a href="benessere.html">Benessere</a>
+    <a href="esperienze.html">Esperienze</a>
+    <a href="offerte.html">Offerte</a>
+    <a href="dove-siamo.html">Dove siamo</a>
+  </nav>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-nome">Palazzo Cartaceo</span>
+    <span class="brand-sotto">Boutique Hotel</span>
+  </a>
+  <div class="header-azioni">
+    <nav class="selettore-lingua" aria-label="Cambia lingua">
+      <a href="index.html" hreflang="it" lang="it" class="attiva" aria-current="page">IT</a>
+      <a href="pt/index.html" hreflang="pt-PT" lang="pt-PT">PT</a>
+      <a href="en/index.html" hreflang="en" lang="en">EN</a>
+    </nav>
+    <a class="btn btn-oro btn-piccolo" href="contatti.html">Prenota</a>
+    <button class="hamburger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu-laterale">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-overlay"></div>
+
+<aside class="menu-laterale" id="menu-laterale" aria-label="Menu principale">
+  <button class="menu-chiudi" aria-label="Chiudi il menu">Chiudi ✕</button>
+  <nav aria-label="Navigazione principale">
+    <ul class="nav-principale">
+      <li><a class="attiva" href="index.html" aria-current="page">Home</a></li>
+      <li><a href="chi-siamo.html">Chi siamo</a></li>
+      <li><a href="camere.html">Camere</a></li>
+      <li><a href="galleria.html">Galleria</a></li>
+      <li><a href="benessere.html">Benessere</a></li>
+      <li><a href="esperienze.html">Esperienze</a></li>
+      <li><a href="offerte.html">Offerte speciali</a></li>
+      <li><a href="territorio.html">Il territorio</a></li>
+      <li><a href="dove-siamo.html">Dove siamo</a></li>
+      <li><a href="contatti.html">Contatti</a></li>
+    </ul>
+  </nav>
+  <div class="menu-info">
+    <p>Via delle Storie 12, 00100 Roma (RM)</p>
+    <p><a href="tel:+390000000000">+39 000 000 0000</a></p>
+    <p><a href="mailto:info@palazzocartaceo.it">info@palazzocartaceo.it</a></p>
+  </div>
+</aside>
+
+<main id="contenuto">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-img" src="img/hero.svg" alt="">
+    <div class="hero-contenuto">
+      <p class="occhiello">Boutique hotel nel centro storico</p>
+      <h1 class="hero-titolo">Ogni soggiorno è una storia</h1>
+      <p class="hero-sotto">Camere luminose, tavola curata e momenti di quiete, in un palazzo d'epoca.</p>
+      <div class="hero-cta">
+        <a class="btn btn-oro" href="camere.html">Scopri le camere</a>
+        <a class="btn btn-outline-chiaro" href="contatti.html">Prenota il tuo soggiorno</a>
+      </div>
+    </div>
+    <a class="scroll-giu" href="#intro">Scorri</a>
+  </section>
+
+  <!-- BARRA PRENOTAZIONE -->
+  <div class="holder">
+    <form class="barra-prenota animato" action="contatti.html" method="get" aria-label="Richiesta di disponibilità">
+      <div class="barra-campo">
+        <label for="arrivo">Check-in</label>
+        <input type="date" id="arrivo" name="arrivo" required>
+      </div>
+      <div class="barra-campo">
+        <label for="partenza">Check-out</label>
+        <input type="date" id="partenza" name="partenza" required>
+      </div>
+      <div class="barra-campo">
+        <label for="ospiti">Ospiti</label>
+        <select id="ospiti" name="ospiti">
+          <option>1 ospite</option>
+          <option selected>2 ospiti</option>
+          <option>3 ospiti</option>
+          <option>4 ospiti</option>
+          <option>5+ ospiti</option>
+        </select>
+      </div>
+      <div class="barra-campo">
+        <label for="tipologia">Tipologia</label>
+        <select id="tipologia" name="tipologia">
+          <option selected>Qualsiasi</option>
+          <option>Camera Classica</option>
+          <option>Camera Deluxe Vista</option>
+          <option>Suite dello Scrittore</option>
+        </select>
+      </div>
+      <button class="btn btn-oro barra-invio" type="submit">Verifica disponibilità</button>
+    </form>
+  </div>
+
+  <!-- INTRO -->
+  <section class="sezione sfondo-avorio" id="intro">
+    <div class="holder centrato animato">
+      <p class="occhiello">Benvenuto</p>
+      <h2 class="titolo-sezione">Un boutique hotel dove l'ospitalità ha un ritmo letterario</h2>
+      <div class="divisore">✦</div>
+      <p class="testo-lead">Palazzo Cartaceo sorge in un edificio storico riportato a nuova vita: sale affrescate, una biblioteca aperta agli ospiti e camere che guardano i tetti del centro. Qui l'accoglienza è discreta, la colazione è servita lentamente e ogni dettaglio invita a restare un giorno in più.</p>
+    </div>
+  </section>
+
+  <!-- CAPITOLO I — LA STORIA -->
+  <section class="capitolo sfondo-crema">
+    <div class="capitolo-testo animato">
+      <p class="occhiello">Capitolo I — La Storia</p>
+      <h3>Un palazzo che ha cambiato pagina</h3>
+      <p>Prima dimora nobiliare, poi biblioteca di quartiere: le pareti ottocentesche di questa casa hanno visto generazioni di lettori e viaggiatori. Il restauro ha restituito luce e silenzio agli ambienti, conservando le tracce di chi ci è passato prima.</p>
+      <p class="frase">Qui ogni sala conserva un frammento di memoria.</p>
+      <div class="capitolo-azioni">
+        <a class="btn btn-outline" href="chi-siamo.html">Scopri la storia</a>
+      </div>
+    </div>
+    <div class="capitolo-img">
+      <img src="img/storia.svg" alt="Immagine segnaposto: il palazzo e la biblioteca storica" loading="lazy">
+    </div>
+  </section>
+
+  <!-- CAPITOLO II — IL SOGGIORNO -->
+  <section class="capitolo sfondo-avorio inverso">
+    <div class="capitolo-testo animato">
+      <p class="occhiello">Capitolo II — Il Soggiorno</p>
+      <h3>Camere luminose nel cuore della città</h3>
+      <p>Cassonetti d'epoca, pavimenti in legno e tinte chiare: le camere guardano i tetti e i cortili interni. Ogni alloggio unisce il carattere dell'edificio al comfort di oggi, per viaggi di lavoro o di piacere.</p>
+      <p class="frase">La città entra dalla finestra e resta benvenuta.</p>
+      <div class="capitolo-azioni">
+        <a class="btn btn-outline" href="camere.html">Prenota il soggiorno</a>
+      </div>
+    </div>
+    <div class="capitolo-img">
+      <img src="img/camere.svg" alt="Immagine segnaposto: la camera con le finestre d'epoca" loading="lazy">
+    </div>
+  </section>
+
+  <!-- CAPITOLO III — IL TERRITORIO -->
+  <section class="capitolo sfondo-rosso">
+    <div class="capitolo-testo animato">
+      <p class="occhiello">Capitolo III — Il Territorio</p>
+      <h3>Un angolo d'Italia da vivere lentamente</h3>
+      <p>Piazze ombreggiate, mercati rionali e musei a portata di mano: il quartiere intorno all'hotel si percorre a piedi. Dalla terrazza in cima alla casa, lo sguardo apre su cupole e colline.</p>
+      <p class="frase">Il territorio non è uno sfondo: è parte del soggiorno.</p>
+      <div class="capitolo-azioni">
+        <a class="btn btn-outline-chiaro" href="territorio.html">Scopri il territorio</a>
+      </div>
+    </div>
+    <div class="capitolo-img">
+      <img src="img/territorio.svg" alt="Immagine segnaposto: il paesaggio del territorio" loading="lazy">
+    </div>
+  </section>
+
+  <!-- CAPITOLO IV — LE ESPERIENZE -->
+  <section class="capitolo sfondo-crema inverso">
+    <div class="capitolo-testo animato">
+      <p class="occhiello">Capitolo IV — Le Esperienze</p>
+      <h3>Giorni che diventano ricordi</h3>
+      <p><strong>Con i partner locali:</strong> visite guidate, degustazioni, escursioni nella natura.</p>
+      <p><strong>In casa:</strong> laboratori di scrittura, serate di lettura, concerti in salotto.</p>
+      <p class="frase">Ogni esperienza è pensata per entrare nel vostro racconto.</p>
+      <div class="capitolo-azioni">
+        <a class="btn btn-outline" href="esperienze.html">Vivi le esperienze</a>
+      </div>
+    </div>
+    <div class="capitolo-img">
+      <img src="img/esperienze.svg" alt="Immagine segnaposto: un'esperienza sul territorio" loading="lazy">
+    </div>
+  </section>
+
+  <!-- CAPITOLO V — IL BENESSERE -->
+  <section class="capitolo sfondo-notte inverso">
+    <div class="capitolo-testo animato">
+      <p class="occhiello">Capitolo V — Il Benessere</p>
+      <h3>Spa e momenti di quiete</h3>
+      <p>All'ultimo piano, affacciata sui tetti, l'area benessere: sauna, bagno di vapore, cabine per trattamenti e un piccolo percorso di relax. Un invito a rallentare.</p>
+      <p class="frase">Fermarsi un istante. Respirare. Ricominciare.</p>
+      <div class="capitolo-azioni">
+        <a class="btn btn-outline-chiaro" href="benessere.html">Scopri il benessere</a>
+      </div>
+    </div>
+    <div class="capitolo-img">
+      <img src="img/benessere.svg" alt="Immagine segnaposto: l'area benessere" loading="lazy">
+    </div>
+  </section>
+
+  <!-- OFFERTE IN EVIDENZA -->
+  <section class="sezione sfondo-crema">
+    <div class="holder">
+      <div class="centrato animato">
+        <p class="occhiello">Offerte in evidenza</p>
+        <h2 class="titolo-sezione">Proposte per il tuo racconto</h2>
+        <div class="divisore">✦</div>
+      </div>
+      <div class="griglia-3 mt-2">
+        <article class="scheda animato">
+          <div class="scheda-img">
+            <span class="badge">3 notti = 2</span>
+            <img src="img/offerta.svg" alt="Immagine segnaposto: offerta Weekend Lungo" loading="lazy">
+          </div>
+          <div class="scheda-corpo">
+            <h3 class="scheda-titolo">Weekend Lungo</h3>
+            <p class="scheda-meta">Da venerdì a domenica</p>
+            <p class="scheda-testo">Tre notti al prezzo di due, colazione inclusa e late check-out la domenica.</p>
+            <div class="scheda-piede">
+              <a class="btn btn-outline btn-piccolo" href="offerte.html">Scopri l'offerta</a>
+            </div>
+          </div>
+        </article>
+        <article class="scheda animato ritardo-1">
+          <div class="scheda-img">
+            <span class="badge">Spa</span>
+            <img src="img/offerta.svg" alt="Immagine segnaposto: offerta Ritiro di Lettura e Spa" loading="lazy">
+          </div>
+          <div class="scheda-corpo">
+            <h3 class="scheda-titolo">Ritiro di Lettura &amp; Spa</h3>
+            <p class="scheda-meta">Disponibile tutto l'anno</p>
+            <p class="scheda-testo">Pernottamento, accesso all'area benessere e tè pomeridiano con una selezione di libri dalla biblioteca.</p>
+            <div class="scheda-piede">
+              <a class="btn btn-outline btn-piccolo" href="offerte.html">Scopri l'offerta</a>
+            </div>
+          </div>
+        </article>
+        <article class="scheda animato ritardo-2">
+          <div class="scheda-img">
+            <span class="badge">Dicembre</span>
+            <img src="img/offerta.svg" alt="Immagine segnaposto: offerta Cene di Festa" loading="lazy">
+          </div>
+          <div class="scheda-corpo">
+            <h3 class="scheda-titolo">Cene di Festa</h3>
+            <p class="scheda-meta">Date limitate</p>
+            <p class="scheda-testo">Menu speciale per la Vigilia di Natale e il Capodanno, serviti in ristorante, con pernottamento a tariffa dedicata.</p>
+            <div class="scheda-piede">
+              <a class="btn btn-outline btn-piccolo" href="offerte.html">Scopri l'offerta</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="centrato mt-2 animato">
+        <a class="btn btn-oro" href="offerte.html">Tutte le offerte</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BANNER PROMO -->
+<aside class="promo" aria-label="Promozione in evidenza">
+  <button class="promo-chiudi" aria-label="Chiudi la promozione">✕</button>
+  <h3>Cene di festa a dicembre</h3>
+  <p>Vigilia di Natale e Capodanno in ristorante: menu speciale e pernottamento a tariffa dedicata.</p>
+  <div class="promo-azioni">
+    <a class="btn btn-oro btn-piccolo" href="offerte.html">Scopri</a>
+    <a class="promo-salto" href="offerte.html">Tutte le offerte</a>
+  </div>
+</aside>
+
+<footer class="pie-di-pagina">
+  <div class="holder pie-griglia">
+    <div class="pie-col">
+      <a class="pie-logo" href="index.html">Palazzo Cartaceo<span>Boutique Hotel</span></a>
+      <p class="pie-claim">Dove ogni soggiorno diventa una storia.</p>
+    </div>
+    <div class="pie-col">
+      <h3>Contatti</h3>
+      <address>
+        <a href="https://www.google.com/maps?q=Via+delle+Storie+12+Roma" target="_blank" rel="noopener">Via delle Storie 12<br>00100 Roma (RM), Italia</a>
+        <a href="tel:+390000000000">+39 000 000 0000</a>
+        <a href="mailto:info@palazzocartaceo.it">info@palazzocartaceo.it</a>
+      </address>
+    </div>
+    <div class="pie-col">
+      <h3>Scorciatoie</h3>
+      <ul class="pie-menu">
+        <li><a href="chi-siamo.html">Chi siamo</a></li>
+        <li><a href="camere.html">Camere</a></li>
+        <li><a href="offerte.html">Offerte speciali</a></li>
+        <li><a href="territorio.html">Il territorio</a></li>
+        <li><a href="dove-siamo.html">Dove siamo</a></li>
+        <li><a href="contatti.html">Contatti</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="holder pie-fondo">
+    <p>© <span id="anno">2026</span> Palazzo Cartaceo — Tutti i diritti riservati · P.IVA 00000000000 (segnaposto)</p>
+    <ul class="pie-legali">
+      <li><a href="#">Privacy policy</a></li>
+      <li><a href="#">Preferenze cookie</a></li>
+      <li><a href="contatti.html">Richieste</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
