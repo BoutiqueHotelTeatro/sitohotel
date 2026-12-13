@@ -74,8 +74,24 @@
 <main id="contenuto">
 
   <!-- HERO -->
-  <section class="hero">
-    <img class="hero-img" src="../img/hero.svg" alt="">
+  <section class="hero hero-carousel" aria-roledescription="carousel" aria-label="Hotel photographs">
+    <img class="hero-img hero-slide attiva" src="../img/photos/dxo_deepprimexd_a7i07743-arw.webp" alt="Illuminated pool in a historic courtyard" fetchpriority="high" decoding="async">
+    <img class="hero-img hero-slide" data-src="../img/photos/a7i06131-hdr.webp" alt="Bright suite with doors opening onto greenery" aria-hidden="true" decoding="async">
+    <img class="hero-img hero-slide" data-src="../img/photos/a7i07209-enhanced-nr.webp" alt="Hot tubs and relaxation area" aria-hidden="true" decoding="async">
+    <img class="hero-img hero-slide" data-src="../img/photos/a7i06867.webp" alt="Historic lounge with exposed stone arches" aria-hidden="true" decoding="async">
+    <img class="hero-img hero-slide" data-src="../img/photos/a7i07048-hdr.webp" alt="Spacious lobby and reception with flowers" aria-hidden="true" decoding="async">
+    <div class="hero-controlli" role="group" aria-label="Carousel controls">
+      <button class="hero-pulsante hero-pausa" type="button" aria-label="Pause carousel" data-label-pausa="Pause carousel" data-label-riprendi="Resume carousel">Ⅱ</button>
+      <button class="hero-pulsante hero-precedente" type="button" aria-label="Previous photo">‹</button>
+      <div class="hero-indicatori" role="group" aria-label="Choose a photo">
+        <button class="hero-indicatore" type="button" aria-label="Show photo 1: illuminated pool" aria-pressed="true"></button>
+        <button class="hero-indicatore" type="button" aria-label="Show photo 2: bright suite" aria-pressed="false"></button>
+        <button class="hero-indicatore" type="button" aria-label="Show photo 3: relaxation area" aria-pressed="false"></button>
+        <button class="hero-indicatore" type="button" aria-label="Show photo 4: historic lounge" aria-pressed="false"></button>
+        <button class="hero-indicatore" type="button" aria-label="Show photo 5: reception" aria-pressed="false"></button>
+      </div>
+      <button class="hero-pulsante hero-successiva" type="button" aria-label="Next photo">›</button>
+    </div>
   </section>
 
   <!-- BARRA PRENOTAZIONE -->
@@ -134,7 +150,7 @@
       </div>
     </div>
     <div class="capitolo-img">
-      <img src="../img/storia.svg" alt="Placeholder image: the historic building" loading="lazy">
+      <img src="../img/photos/fachada-de-noite.webp" alt="Hotel facade at night" loading="lazy">
     </div>
   </section>
 
@@ -150,7 +166,7 @@
       </div>
     </div>
     <div class="capitolo-img">
-      <img src="../img/camere.svg" alt="Placeholder image: the room with its period windows" loading="lazy">
+      <img src="../img/photos/a7i06781-hdr.webp" alt="Bright room with a double bed" loading="lazy">
     </div>
   </section>
 
@@ -166,7 +182,7 @@
       </div>
     </div>
     <div class="capitolo-img">
-      <img src="../img/territorio.svg" alt="Placeholder image: the landscape of the region" loading="lazy">
+      <img src="../img/photos/a7i07803.webp" alt="Illuminated local architecture" loading="lazy">
     </div>
   </section>
 
@@ -183,7 +199,7 @@
       </div>
     </div>
     <div class="capitolo-img">
-      <img src="../img/esperienze.svg" alt="Placeholder image: an experience in the region" loading="lazy">
+      <img src="../img/photos/a7i07749-hdr.webp" alt="Garden seating area" loading="lazy">
     </div>
   </section>
 
@@ -199,7 +215,7 @@
       </div>
     </div>
     <div class="capitolo-img">
-      <img src="../img/benessere.svg" alt="Placeholder image: the spa &amp; wellness area" loading="lazy">
+      <img src="../img/photos/a7i07203-enhanced-nr.webp" alt="Hotel gym" loading="lazy">
     </div>
   </section>
 
@@ -215,7 +231,7 @@
         <article class="scheda animato">
           <div class="scheda-img">
             <span class="badge">3 nights = 2</span>
-            <img src="../img/offerta.svg" alt="Placeholder image: Long Weekend offer" loading="lazy">
+            <img src="../img/photos/a7i07097-hdr.webp" alt="" loading="lazy">
           </div>
           <div class="scheda-corpo">
             <h3 class="scheda-titolo">Long Weekend</h3>
@@ -229,7 +245,7 @@
         <article class="scheda animato ritardo-1">
           <div class="scheda-img">
             <span class="badge">Spa</span>
-            <img src="../img/offerta.svg" alt="Placeholder image: Reading &amp; Spa Retreat offer" loading="lazy">
+            <img src="../img/photos/a7i07097-hdr.webp" alt="" loading="lazy">
           </div>
           <div class="scheda-corpo">
             <h3 class="scheda-titolo">Reading &amp; Spa Retreat</h3>
@@ -243,7 +259,7 @@
         <article class="scheda animato ritardo-2">
           <div class="scheda-img">
             <span class="badge">December</span>
-            <img src="../img/offerta.svg" alt="Placeholder image: Festive Dinners offer" loading="lazy">
+            <img src="../img/photos/a7i07097-hdr.webp" alt="" loading="lazy">
           </div>
           <div class="scheda-corpo">
             <h3 class="scheda-titolo">Festive Dinners</h3>

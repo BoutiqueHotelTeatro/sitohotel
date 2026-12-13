@@ -260,6 +260,39 @@ body.blocco-scroll { overflow: hidden; }
   object-fit: cover;
   animation: zoom-lento 9s ease-out forwards;
 }
+.hero-carousel .hero-slide {
+  opacity: 0;
+  animation: none;
+  transition: opacity .9s ease;
+}
+.hero-carousel .hero-slide.attiva {
+  opacity: 1;
+  animation: zoom-lento 9s ease-out forwards;
+}
+.hero-controlli {
+  position: absolute; z-index: 3; right: clamp(1.25rem, 5vw, 4rem); bottom: 2rem;
+  display: flex; align-items: center; gap: .65rem;
+}
+.hero-pulsante {
+  width: 2.8rem; height: 2.8rem; border: 1px solid rgba(245, 239, 226, .7);
+  border-radius: 50%; display: grid; place-items: center;
+  background: rgba(25, 21, 20, .58); color: var(--avorio);
+  font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.hero-pulsante:hover { background: var(--oro); border-color: var(--oro); }
+.hero-indicatori {
+  display: flex; align-items: center; gap: .55rem;
+  padding: .8rem .95rem; border-radius: 999px;
+  background: rgba(25, 21, 20, .58);
+}
+.hero-indicatore {
+  width: .62rem; height: .62rem; padding: 0; border: 1px solid var(--avorio);
+  border-radius: 50%; background: transparent; cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.hero-indicatore[aria-pressed="true"] { background: var(--oro); border-color: var(--oro); transform: scale(1.2); }
+.hero-pulsante:focus-visible, .hero-indicatore:focus-visible { outline: 2px solid var(--avorio); outline-offset: 3px; }
 .hero::after {
   content: "";
   position: absolute; inset: 0;
@@ -581,6 +614,8 @@ body.blocco-scroll { overflow: hidden; }
   html { scroll-behavior: auto; }
   .animato { opacity: 1; transform: none; transition: none; }
   .hero-img { animation: none; }
+  .hero-carousel .hero-slide { transition: none; }
+  .hero-carousel .hero-slide.attiva { animation: none; }
 }
 
 /* ---------- Responsive ---------- */
@@ -616,6 +651,10 @@ body.blocco-scroll { overflow: hidden; }
   .selettore-lingua { right: 7.5rem; gap: .35rem; font-size: .62rem; }
   .header-azioni > .btn { padding: .65rem .65rem; font-size: .58rem; }
   .hero { height: 78vh; min-height: 540px; }
+  .hero-controlli { right: 1rem; bottom: 1rem; gap: .4rem; }
+  .hero-pulsante { width: 2.45rem; height: 2.45rem; }
+  .hero-indicatori { gap: .42rem; padding: .7rem .75rem; }
+  .hero-indicatore { width: .55rem; height: .55rem; }
   .griglia-3, .griglia-2 { grid-template-columns: 1fr; }
   .galleria-griglia { grid-template-columns: 1fr 1fr; }
   .modulo { grid-template-columns: 1fr; }

@@ -41,6 +41,107 @@
 
   /* ---------- Animazioni in entrata allo scroll ---------- */
   const riduciMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const carosello = apriSelettore(".hero-carousel");
+  if (carosello) {
+    const slide = Array.from(carosello.querySelectorAll(".hero-slide"));
+    const indicatori = Array.from(carosello.querySelectorAll(".hero-indicatore"));
+    const precedente = carosello.querySelector(".hero-precedente");
+    const successiva = carosello.querySelector(".hero-successiva");
+    const pausa = carosello.querySelector(".hero-pausa");
+    let attivo = 0;
+    let timer = null;
+    let richiesta = 0;
+    let riproduzioneAttiva = !riduciMovimento;
+    let puntatoreDentro = false;
+    let focusDentro = false;
+
+    if (slide.length && indicatori.length === slide.length) {
+      const mostra = (indice) => {
+        const idRichiesta = ++richiesta;
+        const immagine = slide[indice];
+        const attivaSlide = () => {
+          if (idRichiesta !== richiesta) return;
+          slide.forEach((elemento, i) => {
+            const selezionata = i === indice;
+            elemento.classList.toggle("attiva", selezionata);
+            elemento.setAttribute("aria-hidden", String(!selezionata));
+            indicatori[i].setAttribute("aria-pressed", String(selezionata));
+          });
+          attivo = indice;
+        };
+
+        if (!immagine.getAttribute("src")) {
+          const sorgente = immagine.dataset.src;
+          if (!sorgente) {
+            console.error("La foto del carosello non ha un percorso sorgente.");
+            return;
+          }
+          immagine.addEventListener("load", attivaSlide, { once: true });
+          immagine.addEventListener("error", () => console.error(`Impossibile caricare la foto del carosello: ${sorgente}`), { once: true });
+          immagine.src = sorgente;
+          return;
+        }
+        attivaSlide();
+      };
+
+      const ferma = () => {
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      };
+      const aggiornaPausa = () => {
+        if (!pausa) return;
+        pausa.textContent = riproduzioneAttiva ? "Ⅱ" : "▶";
+        pausa.setAttribute("aria-label", riproduzioneAttiva ? pausa.dataset.labelPausa : pausa.dataset.labelRiprendi);
+      };
+      const avvia = () => {
+        ferma();
+        if (riproduzioneAttiva && !document.hidden && !puntatoreDentro && !focusDentro) {
+          timer = window.setInterval(() => mostra((attivo + 1) % slide.length), 7000);
+        }
+      };
+      const vaiA = (indice) => {
+        mostra(indice);
+        avvia();
+      };
+
+      if (precedente) precedente.addEventListener("click", () => vaiA((attivo - 1 + slide.length) % slide.length));
+      if (successiva) successiva.addEventListener("click", () => vaiA((attivo + 1) % slide.length));
+      indicatori.forEach((bottone, indice) => bottone.addEventListener("click", () => vaiA(indice)));
+      if (pausa) {
+        pausa.addEventListener("click", () => {
+          riproduzioneAttiva = !riproduzioneAttiva;
+          aggiornaPausa();
+          avvia();
+        });
+        aggiornaPausa();
+      }
+      carosello.addEventListener("mouseenter", () => {
+        puntatoreDentro = true;
+        ferma();
+      });
+      carosello.addEventListener("mouseleave", () => {
+        puntatoreDentro = false;
+        avvia();
+      });
+      carosello.addEventListener("focusin", () => {
+        focusDentro = true;
+        ferma();
+      });
+      carosello.addEventListener("focusout", (e) => {
+        if (!carosello.contains(e.relatedTarget)) {
+          focusDentro = false;
+          avvia();
+        }
+      });
+      document.addEventListener("visibilitychange", () => document.hidden ? ferma() : avvia());
+      avvia();
+    } else {
+      console.error("Il carosello deve avere una foto per ogni indicatore.");
+    }
+  }
+
   const elementiAnimati = document.querySelectorAll(".animato");
   if (riduciMovimento) {
     elementiAnimati.forEach((el) => el.classList.add("visibile"));
