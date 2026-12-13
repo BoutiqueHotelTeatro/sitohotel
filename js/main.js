@@ -46,7 +46,6 @@
     let indiceRichiesto = 0;
     let timer = null;
     let richiesta = 0;
-    let puntatoreDentro = false;
     let focusDentro = false;
 
     if (slide.length) {
@@ -88,7 +87,7 @@
       };
       const avvia = () => {
         ferma();
-        if (!riduciMovimento && !document.hidden && !puntatoreDentro && !focusDentro) {
+        if (!riduciMovimento && !document.hidden && !focusDentro) {
           timer = window.setInterval(() => mostra((attivo + 1) % slide.length), 7000);
         }
       };
@@ -106,14 +105,6 @@
           if (e.detail > 0) e.currentTarget.blur();
         });
       }
-      carosello.addEventListener("mouseenter", () => {
-        puntatoreDentro = true;
-        ferma();
-      });
-      carosello.addEventListener("mouseleave", () => {
-        puntatoreDentro = false;
-        avvia();
-      });
       carosello.addEventListener("focusin", () => {
         focusDentro = true;
         ferma();

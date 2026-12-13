@@ -308,6 +308,7 @@ body[data-hero-theme="light"] .hero-brand {
   opacity: 1;
   animation: zoom-lento 9s ease-out forwards;
 }
+.hero-carousel:focus-within .hero-slide.attiva { animation-play-state: paused; }
 .hero-carousel:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
 .hero-freccia {
   position: absolute; z-index: 6; top: 50%;
