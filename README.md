@@ -1,8 +1,8 @@
-# Palazzo Cartaceo — Sito hotel (template ispirato a un boutique hotel letterario)
+# Boutique Hotel Teatro — Sito hotel (template ispirato a un boutique hotel letterario)
 
 Sito statico in **HTML + CSS + JavaScript puri** (nessun framework, nessuna build).
-Il layout ricalca la struttura tipica dei siti di hotel boutique: topbar con
-scorciatoie, header con logo + menu laterale (hamburger), hero a schermo intero,
+Il layout ricalca la struttura tipica dei siti di hotel boutique: header con
+menu laterale (hamburger), hero a schermo intero,
 barra di prenotazione, sezioni editoriali con immagine e testo alternati,
 banner promo, footer completo con recapiti e menu.
 
@@ -29,7 +29,7 @@ sito hitel/
 ├── css/fonts.css       Dichiarazioni @font-face per i font locali
 ├── js/main.js          Header allo scroll, menu laterale, animazioni, lightbox,
 │                       banner promo, modulo demo (condiviso tra le lingue)
-├── img/                Immagini segnaposto SVG + favicon
+├── img/                Logo, fotografie WebP e icone SVG
 └── fonts/              Cormorant Garamond + Jost (woff2, subset latin)
 ```
 
@@ -54,11 +54,10 @@ python3 -m http.server 8000
 
 ## Cosa personalizzare
 
-1. **Nome e testi** — cerca "Palazzo Cartaceo" e i testi con la nota
-   "(segnaposto)" in ogni pagina e sostituiscili.
-2. **Immagini** — rimpiazza i file in `img/` con foto reali (JPEG/WebP,
-   larghezza ≥ 1600 px per hero e sezioni). Mantieni gli stessi nomi file
-   oppure aggiorna i riferimenti `src`.
+1. **Nome e testi** — personalizza i testi e sostituisci i contenuti con la nota
+   "(segnaposto)" con i dati reali della struttura.
+2. **Immagini** — le fotografie ottimizzate sono in `img/photos/`; il logo è
+   `img/logo-boutique-hotel-teatro.webp`. Aggiorna i riferimenti `src` quando le sostituisci.
 3. **Colori e font** — variabili in `css/style.css` (`:root`):
    `--nero`, `--rosso-scuro`, `--rosso-cupo`, `--avorio`, `--oro`,
    `--font-serif`, `--font-sans`. Palette attuale: nero, rosso scuro e

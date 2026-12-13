@@ -1,5 +1,5 @@
 /* ============================================================
-   Palazzo Cartaceo — script principale
+   Boutique Hotel Teatro — script principale
    Header allo scroll, menu laterale, animazioni, lightbox,
    banner promo, modulo contatti (demo).
    ============================================================ */
@@ -10,10 +10,8 @@
 
   /* ---------- Header: diventa "solido" allo scroll ---------- */
   const header = apriSelettore(".site-header");
-  const topbar = apriSelettore(".topbar");
   const aggiornaHeader = () => {
     if (header) header.classList.toggle("solido", window.scrollY > 40);
-    if (topbar) topbar.classList.toggle("solido", window.scrollY > 40);
   };
   aggiornaHeader();
   window.addEventListener("scroll", aggiornaHeader, { passive: true });
@@ -44,20 +42,17 @@
   const carosello = apriSelettore(".hero-carousel");
   if (carosello) {
     const slide = Array.from(carosello.querySelectorAll(".hero-slide"));
-    const indicatori = Array.from(carosello.querySelectorAll(".hero-indicatore"));
-    const precedente = carosello.querySelector(".hero-precedente");
-    const successiva = carosello.querySelector(".hero-successiva");
-    const pausa = carosello.querySelector(".hero-pausa");
     let attivo = 0;
+    let indiceRichiesto = 0;
     let timer = null;
     let richiesta = 0;
-    let riproduzioneAttiva = !riduciMovimento;
     let puntatoreDentro = false;
     let focusDentro = false;
 
-    if (slide.length && indicatori.length === slide.length) {
+    if (slide.length) {
       const mostra = (indice) => {
         const idRichiesta = ++richiesta;
+        indiceRichiesto = indice;
         const immagine = slide[indice];
         const attivaSlide = () => {
           if (idRichiesta !== richiesta) return;
@@ -65,8 +60,9 @@
             const selezionata = i === indice;
             elemento.classList.toggle("attiva", selezionata);
             elemento.setAttribute("aria-hidden", String(!selezionata));
-            indicatori[i].setAttribute("aria-pressed", String(selezionata));
           });
+          const temaHeader = immagine.dataset.headerTheme;
+          if (temaHeader === "light" || temaHeader === "dark") document.body.dataset.heroTheme = temaHeader;
           attivo = indice;
         };
 
@@ -90,32 +86,25 @@
           timer = null;
         }
       };
-      const aggiornaPausa = () => {
-        if (!pausa) return;
-        pausa.textContent = riproduzioneAttiva ? "Ⅱ" : "▶";
-        pausa.setAttribute("aria-label", riproduzioneAttiva ? pausa.dataset.labelPausa : pausa.dataset.labelRiprendi);
-      };
       const avvia = () => {
         ferma();
-        if (riproduzioneAttiva && !document.hidden && !puntatoreDentro && !focusDentro) {
+        if (!riduciMovimento && !document.hidden && !puntatoreDentro && !focusDentro) {
           timer = window.setInterval(() => mostra((attivo + 1) % slide.length), 7000);
         }
       };
-      const vaiA = (indice) => {
-        mostra(indice);
-        avvia();
-      };
-
-      if (precedente) precedente.addEventListener("click", () => vaiA((attivo - 1 + slide.length) % slide.length));
-      if (successiva) successiva.addEventListener("click", () => vaiA((attivo + 1) % slide.length));
-      indicatori.forEach((bottone, indice) => bottone.addEventListener("click", () => vaiA(indice)));
-      if (pausa) {
-        pausa.addEventListener("click", () => {
-          riproduzioneAttiva = !riproduzioneAttiva;
-          aggiornaPausa();
-          avvia();
+      const precedente = carosello.querySelector(".hero-indietro");
+      const successiva = carosello.querySelector(".hero-avanti");
+      if (precedente) {
+        precedente.addEventListener("click", (e) => {
+          mostra((indiceRichiesto - 1 + slide.length) % slide.length);
+          if (e.detail > 0) e.currentTarget.blur();
         });
-        aggiornaPausa();
+      }
+      if (successiva) {
+        successiva.addEventListener("click", (e) => {
+          mostra((indiceRichiesto + 1) % slide.length);
+          if (e.detail > 0) e.currentTarget.blur();
+        });
       }
       carosello.addEventListener("mouseenter", () => {
         puntatoreDentro = true;
@@ -136,9 +125,11 @@
         }
       });
       document.addEventListener("visibilitychange", () => document.hidden ? ferma() : avvia());
+      const temaIniziale = slide[attivo].dataset.headerTheme;
+      if (temaIniziale === "light" || temaIniziale === "dark") document.body.dataset.heroTheme = temaIniziale;
       avvia();
     } else {
-      console.error("Il carosello deve avere una foto per ogni indicatore.");
+      console.error("Il carosello deve contenere almeno una foto.");
     }
   }
 

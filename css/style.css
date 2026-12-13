@@ -1,5 +1,5 @@
 /* ============================================================
-   Palazzo Cartaceo — Boutique Hotel
+   Boutique Hotel Teatro — Boutique Hotel
    Foglio di stile principale
    Palette: nero, rosso scuro, avorio — accenti oro fine
    Tipografia serif + sans
@@ -108,25 +108,6 @@ body.blocco-scroll { overflow: hidden; }
 }
 .salta-contenuto:focus { left: 0; }
 
-/* ---------- Topbar ---------- */
-.topbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-  height: 74px;
-  background: rgba(13, 15, 12, .42);
-  color: #e8dfcc;
-  transition: background .35s, box-shadow .35s;
-}
-.topbar.solido { background: rgba(13, 11, 12, .96); box-shadow: 0 6px 24px rgba(0, 0, 0, .22); }
-.topbar-nav {
-  display: flex; align-items: center; justify-content: center; flex-wrap: nowrap;
-  width: 100%; max-width: none; height: 100%;
-  gap: clamp(1rem, 2vw, 2rem); padding: 0 clamp(220px, 22vw, 300px);
-  font-size: .72rem; font-weight: 400; letter-spacing: .16em; text-transform: uppercase;
-  white-space: nowrap;
-}
-.topbar-nav a { opacity: .82; transition: color .2s, opacity .2s; }
-.topbar-nav a:hover, .topbar-nav a.attiva { color: var(--oro-chiaro); opacity: 1; }
-
 /* ---------- Header ---------- */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 61;
@@ -135,7 +116,8 @@ body.blocco-scroll { overflow: hidden; }
   color: var(--crema);
   pointer-events: none;
 }
-.site-header .brand { display: none; }
+.site-header .brand,
+.pagina-home .site-header .brand { display: none; }
 .brand { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-nome {
   font-family: var(--font-serif);
@@ -170,7 +152,7 @@ body.blocco-scroll { overflow: hidden; }
 .hamburger span:nth-child(3) { top: 17px; }
 .hamburger::after {
   content: "MENU"; color: var(--crema);
-  font-size: .72rem; font-weight: 400; letter-spacing: .16em;
+  font-size: .82rem; font-weight: 500; letter-spacing: .12em;
 }
 .hamburger:hover span:nth-child(2) { width: 30px; }
 
@@ -179,7 +161,7 @@ body.blocco-scroll { overflow: hidden; }
   position: absolute; top: 50%; right: 13.5rem;
   display: flex; align-items: baseline; gap: .55rem;
   font-family: var(--font-sans);
-  font-size: .72rem; letter-spacing: .14em;
+  font-size: .82rem; letter-spacing: .1em;
   transform: translateY(-50%);
   pointer-events: auto;
 }
@@ -203,6 +185,63 @@ body.blocco-scroll { overflow: hidden; }
   box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
 }
 .header-azioni > .btn:hover { background: var(--oro-chiaro); border-color: var(--oro-chiaro); }
+body[data-hero-theme="light"] .site-header { color: var(--nero); }
+body[data-hero-theme="light"] .hamburger span { background: var(--nero); }
+body[data-hero-theme="light"] .hamburger::after,
+body[data-hero-theme="light"] .selettore-lingua a { color: var(--nero); }
+body[data-hero-theme="light"] .selettore-lingua a:hover,
+body[data-hero-theme="light"] .selettore-lingua a.attiva { color: var(--rosso-scuro); }
+body[data-hero-theme="light"] .selettore-lingua a.attiva { border-bottom-color: var(--rosso-scuro); }
+body[data-hero-theme="light"] .header-azioni > .btn {
+  background: var(--rosso-scuro); border-color: var(--rosso-scuro); color: var(--crema);
+}
+.hero-brand {
+  position: absolute; z-index: 5; top: clamp(4rem, 7.5vh, 4.8rem); left: 50%;
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(.55rem, 1.2vw, 1rem);
+  width: max-content; max-width: calc(100% - 2rem);
+  transform: translateX(-50%);
+  color: var(--crema); font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.6vw, 2rem); font-weight: 500;
+  letter-spacing: .12em; text-align: center; text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+}
+.hero-brand img {
+  display: block; flex: 0 0 auto;
+  width: clamp(55px, 6vw, 72px); height: auto; max-height: 12vh;
+  object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .4));
+}
+.hero-brand span { line-height: 1.05; }
+body[data-hero-theme="light"] .hero-brand {
+  color: var(--nero); text-shadow: 0 1px 3px rgba(255, 255, 255, .72);
+}
+.site-header.solido {
+  background: rgba(250, 246, 236, .96);
+  color: var(--nero);
+}
+.site-header.solido .brand {
+  position: absolute; top: 50%; left: 50%;
+  display: flex; flex-direction: row; align-items: center; gap: .55rem;
+  transform: translate(-50%, -50%); pointer-events: auto;
+}
+.site-header.solido .brand::before {
+  content: "";
+  display: block; flex: 0 0 38px; width: 38px; height: 38px;
+  background: url("../img/logo-boutique-hotel-teatro-footer.webp") center / contain no-repeat;
+}
+.site-header.solido .brand-nome {
+  color: var(--nero); font-size: 1.3rem; letter-spacing: .08em;
+}
+.site-header.solido .brand-sotto { display: none; }
+.site-header.solido .hamburger span { background: var(--nero); }
+.site-header.solido .hamburger::after,
+.site-header.solido .selettore-lingua a { color: var(--nero); }
+.site-header.solido .selettore-lingua a.attiva {
+  color: var(--rosso-scuro); border-bottom-color: var(--rosso-scuro);
+}
+.site-header.solido .header-azioni > .btn {
+  background: var(--rosso-scuro); border-color: var(--rosso-scuro); color: var(--crema);
+}
 
 /* ---------- Menu laterale ---------- */
 .menu-overlay {
@@ -213,13 +252,13 @@ body.blocco-scroll { overflow: hidden; }
 }
 .menu-overlay.visibile { opacity: 1; visibility: visible; }
 .menu-laterale {
-  position: fixed; top: 0; right: 0; bottom: 0; z-index: 90;
-  width: min(420px, 100%);
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 90;
+  width: min(360px, 100%);
   background: var(--nero-profondo);
   color: #ece4d4;
-  padding: 2.2rem 2.4rem;
+  padding: 1.5rem 1.6rem;
   display: flex; flex-direction: column;
-  transform: translateX(100%);
+  transform: translateX(-100%);
   transition: transform .45s cubic-bezier(.22, .8, .3, 1);
   overflow-y: auto;
 }
@@ -229,22 +268,22 @@ body.blocco-scroll { overflow: hidden; }
   font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
   color: var(--oro-chiaro);
   padding: .4rem 0;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1rem;
 }
 .menu-chiudi:hover { color: #fff; }
 .nav-principale li { border-bottom: 1px solid rgba(245, 239, 226, .12); }
 .nav-principale a {
   display: block;
-  padding: .85rem .2rem;
+  padding: .55rem .2rem;
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   letter-spacing: .08em;
   transition: color .2s, padding-left .2s;
 }
-.nav-principale a:hover, .nav-principale a.attiva { color: var(--oro-chiaro); padding-left: .7rem; }
+.nav-principale a:hover, .nav-principale a.attiva { color: var(--oro-chiaro); padding-left: .45rem; }
 .menu-info {
-  margin-top: auto; padding-top: 2rem;
-  font-size: .82rem; line-height: 2; color: #b3aca2;
+  margin-top: auto; padding-top: 1rem;
+  font-size: .78rem; line-height: 1.7; color: #b3aca2;
 }
 .menu-info a:hover { color: var(--oro-chiaro); }
 
@@ -269,30 +308,21 @@ body.blocco-scroll { overflow: hidden; }
   opacity: 1;
   animation: zoom-lento 9s ease-out forwards;
 }
-.hero-controlli {
-  position: absolute; z-index: 3; right: clamp(1.25rem, 5vw, 4rem); bottom: 2rem;
-  display: flex; align-items: center; gap: .65rem;
+.hero-carousel:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
+.hero-freccia {
+  position: absolute; z-index: 6; top: 50%;
+  display: grid; place-items: center;
+  width: 34px; height: 34px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .65); border-radius: 50%;
+  background: rgba(12, 10, 9, .34); color: #fff;
+  font-family: var(--font-serif); font-size: 1.65rem; line-height: 1;
+  cursor: pointer; opacity: .78; transform: translateY(-50%);
+  transition: background .2s, opacity .2s;
 }
-.hero-pulsante {
-  width: 2.8rem; height: 2.8rem; border: 1px solid rgba(245, 239, 226, .7);
-  border-radius: 50%; display: grid; place-items: center;
-  background: rgba(25, 21, 20, .58); color: var(--avorio);
-  font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer;
-  transition: background .2s ease, border-color .2s ease;
-}
-.hero-pulsante:hover { background: var(--oro); border-color: var(--oro); }
-.hero-indicatori {
-  display: flex; align-items: center; gap: .55rem;
-  padding: .8rem .95rem; border-radius: 999px;
-  background: rgba(25, 21, 20, .58);
-}
-.hero-indicatore {
-  width: .62rem; height: .62rem; padding: 0; border: 1px solid var(--avorio);
-  border-radius: 50%; background: transparent; cursor: pointer;
-  transition: background .2s ease, transform .2s ease;
-}
-.hero-indicatore[aria-pressed="true"] { background: var(--oro); border-color: var(--oro); transform: scale(1.2); }
-.hero-pulsante:focus-visible, .hero-indicatore:focus-visible { outline: 2px solid var(--avorio); outline-offset: 3px; }
+.hero-freccia:hover { background: rgba(12, 10, 9, .68); opacity: 1; }
+.hero-freccia:focus-visible { outline: 2px solid var(--crema); outline-offset: 3px; }
+.hero-indietro { left: 1.2rem; }
+.hero-avanti { right: 1.2rem; }
 .hero::after {
   content: "";
   position: absolute; inset: 0;
@@ -330,22 +360,22 @@ body.blocco-scroll { overflow: hidden; }
 .barra-prenota {
   position: relative; z-index: 5;
   margin: -3rem auto 0;
-  max-width: 1080px;
+  max-width: 980px;
   background: #fffcf5;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, .18);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .16);
   display: grid;
   grid-template-columns: repeat(4, 1fr) auto;
-  gap: 1rem; align-items: end;
-  padding: 1.6rem 1.8rem;
+  gap: .75rem; align-items: end;
+  padding: 1.1rem 1.25rem;
 }
 .barra-campo label {
   display: block;
   font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--grigio); margin-bottom: .45rem;
+  color: var(--grigio); margin-bottom: .35rem;
 }
 .barra-campo input, .barra-campo select {
   width: 100%;
-  padding: .7rem .8rem;
+  padding: .58rem .7rem;
   border: 1px solid var(--linea);
   background: var(--avorio);
   font: inherit; font-size: .92rem; color: var(--inchiostro);
@@ -380,7 +410,13 @@ body.blocco-scroll { overflow: hidden; }
 .promo-chiudi:hover { color: var(--nero); }
 
 /* ---------- Capitoli (immagine + testo) ---------- */
-.capitolo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 560px; }
+.capitolo {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(94%, 1440px); min-height: 520px;
+  margin: clamp(2.5rem, 5vw, 4.5rem) auto;
+  overflow: hidden; border-radius: 5px;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .1);
+}
 .capitolo-img { position: relative; overflow: hidden; min-height: 100%; }
 .capitolo-img img {
   position: absolute; inset: 0;
@@ -568,16 +604,26 @@ body.blocco-scroll { overflow: hidden; }
   gap: 2.8rem;
 }
 .pie-logo {
-  font-family: var(--font-serif);
-  font-size: 1.7rem; font-weight: 500;
-  letter-spacing: .16em; text-transform: uppercase;
   color: var(--crema);
-  display: inline-block;
+  display: flex; align-items: center; gap: .9rem;
+  min-width: 0;
 }
-.pie-logo span {
+.pie-logo img {
+  display: block; flex: 0 0 76px;
+  width: 76px; height: 78px;
+  object-fit: contain;
+}
+.pie-logo-testo { display: flex; flex-direction: column; min-width: 0; }
+.pie-logo-nome {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.55vw, 1.3rem); font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.pie-logo-sotto {
   display: block;
   font-family: var(--font-sans);
-  font-size: .62rem; letter-spacing: .42em;
+  font-size: .62rem; letter-spacing: .34em;
   color: var(--oro-chiaro);
   margin-top: .3rem;
 }
@@ -624,14 +670,13 @@ body.blocco-scroll { overflow: hidden; }
   .barra-invio { grid-column: 1 / -1; justify-self: stretch; text-align: center; }
 }
 @media (max-width: 980px) {
-  .capitolo { grid-template-columns: 1fr; }
+  .capitolo { width: calc(100% - 2rem); min-height: 0; grid-template-columns: 1fr; margin: 2rem auto; }
   .capitolo .capitolo-img { order: -1; min-height: 0; height: 320px; }
   .capitolo-img img { position: absolute; }
   .griglia-3 { grid-template-columns: 1fr 1fr; }
   .pie-griglia { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 1240px) {
-  .topbar { display: none; }
   .site-header { height: 62px; padding: 0 1.2rem; }
   .site-header .brand {
     position: absolute; left: 50%; top: 50%; display: flex;
@@ -648,19 +693,33 @@ body.blocco-scroll { overflow: hidden; }
   .header-azioni > .btn { padding: .72rem .85rem; font-size: .62rem; letter-spacing: .08em; }
 }
 @media (max-width: 640px) {
-  .selettore-lingua { right: 7.5rem; gap: .35rem; font-size: .62rem; }
+  .selettore-lingua { right: 7.5rem; gap: .35rem; font-size: .7rem; }
   .header-azioni > .btn { padding: .65rem .65rem; font-size: .58rem; }
   .hero { height: 78vh; min-height: 540px; }
-  .hero-controlli { right: 1rem; bottom: 1rem; gap: .4rem; }
-  .hero-pulsante { width: 2.45rem; height: 2.45rem; }
-  .hero-indicatori { gap: .42rem; padding: .7rem .75rem; }
-  .hero-indicatore { width: .55rem; height: .55rem; }
+  .hero-brand {
+    top: 4.2rem; gap: .45rem;
+    font-size: clamp(.95rem, 4.4vw, 1.35rem);
+  }
+  .hero-brand img { width: clamp(45px, 11vw, 56px); max-height: 10vh; }
+  .hero-freccia { width: 30px; height: 30px; }
+  .hero-indietro { left: .65rem; }
+  .hero-avanti { right: .65rem; }
+  .site-header.solido { height: 104px; }
+  .site-header.solido .hamburger,
+  .site-header.solido .selettore-lingua,
+  .site-header.solido .header-azioni > .btn { top: 30px; }
+  .site-header.solido .brand { top: auto; bottom: 4px; transform: translateX(-50%); }
+  .site-header.solido .brand::before { flex-basis: 27px; width: 27px; height: 27px; }
+  .site-header.solido .brand-nome { font-size: .88rem; letter-spacing: .06em; white-space: nowrap; }
+  .capitolo { width: calc(100% - 1.25rem); margin: 1.25rem auto; }
+  .capitolo .capitolo-img { height: 250px; }
+  .capitolo-testo { padding: 2.2rem 1.5rem; }
   .griglia-3, .griglia-2 { grid-template-columns: 1fr; }
   .galleria-griglia { grid-template-columns: 1fr 1fr; }
   .modulo { grid-template-columns: 1fr; }
   .lista-servizi { columns: 1; }
   .pie-griglia { grid-template-columns: 1fr; gap: 2.2rem; }
-  .barra-prenota { grid-template-columns: 1fr; padding: 1.2rem; }
+  .barra-prenota { grid-template-columns: 1fr; padding: .9rem; }
   .hero-interna { min-height: 380px; }
 }
 @media (max-width: 440px) {
@@ -669,5 +728,9 @@ body.blocco-scroll { overflow: hidden; }
   .header-azioni > .btn { right: .65rem; }
   .header-azioni > .btn { padding: .6rem .5rem; font-size: .54rem; letter-spacing: .04em; }
   .hamburger { left: .65rem; }
+  .capitolo { width: calc(100% - 1rem); }
   .galleria-griglia { grid-template-columns: 1fr; }
+  .pie-logo img { flex-basis: 64px; width: 64px; height: 66px; }
+  .pie-logo-nome { font-size: 1rem; letter-spacing: .07em; }
+  .pie-logo-sotto { font-size: .58rem; letter-spacing: .25em; }
 }

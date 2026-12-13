@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Palazzo Cartaceo — Boutique Hotel in the historic centre</title>
-  <meta name="description" content="Palazzo Cartaceo, a boutique hotel in a period residence: bright rooms, spa, experiences and offers across the region. Demo website with placeholder content.">
+  <title>Boutique Hotel Teatro — Boutique Hotel in the historic centre</title>
+  <meta name="description" content="Boutique Hotel Teatro, a boutique hotel in a period residence: bright rooms, spa, experiences and offers across the region. Demo website with placeholder content.">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/fonts.css">
   <link rel="stylesheet" href="../css/style.css">
@@ -13,25 +13,13 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="x-default" href="../index.html">
 </head>
-<body>
+<body class="pagina-home">
 <a class="salta-contenuto" href="#contenuto">Skip to content</a>
-
-<div class="topbar">
-  <nav class="topbar-nav holder" aria-label="Shortcuts">
-    <a href="camere.html">Rooms</a>
-    <a href="galleria.html">Gallery</a>
-    <a href="chi-siamo.html">About us</a>
-    <a href="benessere.html">Wellness</a>
-    <a href="esperienze.html">Experiences</a>
-    <a href="offerte.html">Offers</a>
-    <a href="dove-siamo.html">Location</a>
-  </nav>
-</div>
 
 <header class="site-header">
   <a class="brand" href="index.html">
-    <span class="brand-nome">Palazzo Cartaceo</span>
-    <span class="brand-sotto">Boutique Hotel</span>
+    <span class="brand-nome">Boutique Hotel Teatro</span>
+    <span class="brand-sotto">Angra do Heroísmo</span>
   </a>
   <div class="header-azioni">
     <nav class="selettore-lingua" aria-label="Change language">
@@ -65,33 +53,25 @@
     </ul>
   </nav>
   <div class="menu-info">
-    <p>Via delle Storie 12, 00100 Roma (RM)</p>
     <p><a href="tel:+390000000000">+39 000 000 0000</a></p>
-    <p><a href="mailto:info@palazzocartaceo.it">info@palazzocartaceo.it</a></p>
   </div>
 </aside>
 
 <main id="contenuto">
 
   <!-- HERO -->
-  <section class="hero hero-carousel" aria-roledescription="carousel" aria-label="Hotel photographs">
-    <img class="hero-img hero-slide attiva" src="../img/photos/dxo_deepprimexd_a7i07743-arw.webp" alt="Illuminated pool in a historic courtyard" fetchpriority="high" decoding="async">
-    <img class="hero-img hero-slide" data-src="../img/photos/a7i06131-hdr.webp" alt="Bright suite with doors opening onto greenery" aria-hidden="true" decoding="async">
-    <img class="hero-img hero-slide" data-src="../img/photos/a7i07209-enhanced-nr.webp" alt="Hot tubs and relaxation area" aria-hidden="true" decoding="async">
-    <img class="hero-img hero-slide" data-src="../img/photos/a7i06867.webp" alt="Historic lounge with exposed stone arches" aria-hidden="true" decoding="async">
-    <img class="hero-img hero-slide" data-src="../img/photos/a7i07048-hdr.webp" alt="Spacious lobby and reception with flowers" aria-hidden="true" decoding="async">
-    <div class="hero-controlli" role="group" aria-label="Carousel controls">
-      <button class="hero-pulsante hero-pausa" type="button" aria-label="Pause carousel" data-label-pausa="Pause carousel" data-label-riprendi="Resume carousel">Ⅱ</button>
-      <button class="hero-pulsante hero-precedente" type="button" aria-label="Previous photo">‹</button>
-      <div class="hero-indicatori" role="group" aria-label="Choose a photo">
-        <button class="hero-indicatore" type="button" aria-label="Show photo 1: illuminated pool" aria-pressed="true"></button>
-        <button class="hero-indicatore" type="button" aria-label="Show photo 2: bright suite" aria-pressed="false"></button>
-        <button class="hero-indicatore" type="button" aria-label="Show photo 3: relaxation area" aria-pressed="false"></button>
-        <button class="hero-indicatore" type="button" aria-label="Show photo 4: historic lounge" aria-pressed="false"></button>
-        <button class="hero-indicatore" type="button" aria-label="Show photo 5: reception" aria-pressed="false"></button>
-      </div>
-      <button class="hero-pulsante hero-successiva" type="button" aria-label="Next photo">›</button>
-    </div>
+  <section class="hero hero-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Hotel photographs">
+    <img class="hero-img hero-slide attiva" src="../img/photos/dxo_deepprimexd_a7i07743-arw.webp" alt="Illuminated pool in a historic courtyard" data-header-theme="dark" fetchpriority="high" decoding="async">
+    <img class="hero-img hero-slide" data-src="../img/photos/a7i06131-hdr.webp" alt="Bright suite with doors opening onto greenery" data-header-theme="light" aria-hidden="true" decoding="async">
+    <img class="hero-img hero-slide" data-src="../img/photos/a7i07209-enhanced-nr.webp" alt="Hot tubs and relaxation area" data-header-theme="light" aria-hidden="true" decoding="async">
+    <img class="hero-img hero-slide" data-src="../img/photos/a7i06867.webp" alt="Historic lounge with exposed stone arches" data-header-theme="dark" aria-hidden="true" decoding="async">
+    <img class="hero-img hero-slide" data-src="../img/photos/a7i07048-hdr.webp" alt="Spacious lobby and reception with flowers" data-header-theme="light" aria-hidden="true" decoding="async">
+    <a class="hero-brand" href="index.html" aria-label="Boutique Hotel Teatro - Home">
+      <img src="../img/logo-boutique-hotel-teatro-footer.webp" alt="" fetchpriority="high" decoding="async">
+      <span>Boutique Hotel Teatro</span>
+    </a>
+    <button class="hero-freccia hero-indietro" type="button" aria-label="Previous image"><span aria-hidden="true">‹</span></button>
+    <button class="hero-freccia hero-avanti" type="button" aria-label="Next image"><span aria-hidden="true">›</span></button>
   </section>
 
   <!-- BARRA PRENOTAZIONE -->
@@ -134,7 +114,7 @@
       <p class="occhiello">Welcome</p>
       <h2 class="titolo-sezione">A welcoming boutique hotel in the heart of the city</h2>
       <div class="divisore">✦</div>
-      <p class="testo-lead">Palazzo Cartaceo stands in a historic building brought back to life: elegant rooms, bright suites and spaces for relaxation in the heart of the city. Here, hospitality is discreet, breakfast is carefully prepared, and every detail is designed for comfort.</p>
+      <p class="testo-lead">Boutique Hotel Teatro stands in a historic building brought back to life: elegant rooms, bright suites and spaces for relaxation in the heart of the city. Here, hospitality is discreet, breakfast is carefully prepared, and every detail is designed for comfort.</p>
     </div>
   </section>
 
@@ -293,7 +273,13 @@
 <footer class="pie-di-pagina">
   <div class="holder pie-griglia">
     <div class="pie-col">
-      <a class="pie-logo" href="index.html">Palazzo Cartaceo<span>Boutique Hotel</span></a>
+      <a class="pie-logo" href="index.html">
+        <img src="../img/logo-boutique-hotel-teatro-footer.webp" alt="" loading="lazy" decoding="async">
+        <span class="pie-logo-testo">
+          <span class="pie-logo-nome">Boutique Hotel Teatro</span>
+          <span class="pie-logo-sotto">Angra do Heroísmo</span>
+        </span>
+      </a>
       <p class="pie-claim">A stay shaped around you.</p>
     </div>
     <div class="pie-col">
@@ -301,7 +287,6 @@
       <address>
         <a href="https://www.google.com/maps?q=Via+delle+Storie+12+Roma" target="_blank" rel="noopener">Via delle Storie 12<br>00100 Roma (RM), Italy</a>
         <a href="tel:+390000000000">+39 000 000 0000</a>
-        <a href="mailto:info@palazzocartaceo.it">info@palazzocartaceo.it</a>
       </address>
     </div>
     <div class="pie-col">
@@ -317,7 +302,7 @@
     </div>
   </div>
   <div class="holder pie-fondo">
-    <p>© <span id="anno">2026</span> Palazzo Cartaceo — All rights reserved · VAT 00000000000 (placeholder)</p>
+    <p>© <span id="anno">2026</span> Boutique Hotel Teatro — All rights reserved · VAT 00000000000 (placeholder)</p>
     <ul class="pie-legali">
       <li><a href="#">Privacy policy</a></li>
       <li><a href="#">Cookie preferences</a></li>
