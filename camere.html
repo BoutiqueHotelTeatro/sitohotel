@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Camere &amp; Suite — Boutique Hotel Teatro, Boutique Hotel</title>
-  <meta name="description" content="Camera Classica, Camera Deluxe Vista e Suite dello Scrittore: alloggi luminosi in un palazzo d'epoca. Prezzi e descrizioni segnaposto.">
+  <meta name="description" content="Standard, Large, Superior, Deluxe, Suite D.Amelia e Pentahouse: alloggi luminosi in un palazzo d'epoca.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
@@ -16,7 +16,8 @@
 <body>
 <a class="salta-contenuto" href="#contenuto">Salta al contenuto</a>
 
-<header class="site-header">
+<header class="site-header camere-header">
+  <a class="camera-home" href="index.html">Home</a>
   <a class="brand" href="index.html">
     <span class="brand-nome">Boutique Hotel Teatro</span>
     <span class="brand-sotto">Angra do Heroísmo</span>
@@ -91,9 +92,12 @@
         <label for="tipologia">Tipologia</label>
         <select id="tipologia" name="tipologia">
           <option selected>Qualsiasi</option>
-          <option>Camera Classica</option>
-          <option>Camera Deluxe Vista</option>
-          <option>Suite dello Scrittore</option>
+          <option>Standard</option>
+          <option>Large</option>
+          <option>Superior</option>
+          <option>Deluxe</option>
+          <option>Suite D.Amelia</option>
+          <option>Pentahouse</option>
         </select>
       </div>
       <button class="btn btn-oro barra-invio" type="submit">Verifica disponibilità</button>
@@ -103,44 +107,86 @@
   <section class="sezione sfondo-avorio">
     <div class="holder">
       <div class="griglia-3">
-        <article class="scheda animato">
+        <article class="scheda animato"><a class="scheda-sottopagina" href="camera-standard.html" aria-label="Standard"></a>
           <div class="scheda-img">
-            <img src="img/photos/a7i06781-hdr.webp" alt="Camera luminosa con letto matrimoniale" loading="lazy">
+            <img src="img/photos/standard-a7i06786-hdr.webp" alt="Camera Standard con letto matrimoniale e balcone" loading="lazy" decoding="async">
           </div>
           <div class="scheda-corpo">
-            <h3 class="scheda-titolo">Camera Classica</h3>
-            <p class="scheda-meta">22 m² · 2 ospiti · vista cortile</p>
-            <p class="scheda-testo">Essenziale e silenziosa: letto matrimoniale, scrivania in legno e una piccola libreria da cui prendere un libro in prestito.</p>
+            <h3 class="scheda-titolo">Standard</h3>
+            <p class="scheda-meta">Circa 20 m² · letto matrimoniale · balcone</p>
+            <p class="scheda-testo">Una camera confortevole e versatile, con balcone, aria condizionata, minibar, macchina del caffè e bagno privato.</p>
             <div class="scheda-piede">
-              <p class="prezzo">da € 140 <small>/ notte</small></p>
+              <p class="prezzo">da € 82 <small>/ notte</small></p>
               <a class="btn btn-outline btn-piccolo" href="contatti.html">Richiedi</a>
             </div>
           </div>
         </article>
-        <article class="scheda animato ritardo-1">
+        <article class="scheda animato ritardo-1"><a class="scheda-sottopagina" href="camera-large.html" aria-label="Large"></a>
           <div class="scheda-img">
-            <img src="img/photos/a7i06717-hdr.webp" alt="Camera con salottino" loading="lazy">
+            <img src="img/photos/large-a7i05989.webp" alt="Camera Large spaziosa con letto matrimoniale" loading="lazy" decoding="async">
           </div>
           <div class="scheda-corpo">
-            <h3 class="scheda-titolo">Camera Deluxe Vista</h3>
-            <p class="scheda-meta">28 m² · 2 ospiti · vista tetti</p>
-            <p class="scheda-testo">Più ampia e luminosa, con finestre a ghiera originali e angolo lettura. La colazione può essere servita in camera.</p>
+            <h3 class="scheda-titolo">Large</h3>
+            <p class="scheda-meta">Circa 25 m² · letto king-size o due letti singoli · balcone</p>
+            <p class="scheda-testo">Spazio più ampio per un soggiorno confortevole, con balcone e bagno privato. Configurabile con letto king-size o due letti singoli.</p>
             <div class="scheda-piede">
-              <p class="prezzo">da € 180 <small>/ notte</small></p>
+              <p class="prezzo">da € 96 <small>/ notte</small></p>
               <a class="btn btn-outline btn-piccolo" href="contatti.html">Richiedi</a>
             </div>
           </div>
         </article>
-        <article class="scheda animato ritardo-2">
+        <article class="scheda animato ritardo-2"><a class="scheda-sottopagina" href="camera-superior.html" aria-label="Superior"></a>
           <div class="scheda-img">
-            <img src="img/photos/a7i06867.webp" alt="Salotto sotto le volte in pietra" loading="lazy">
+            <img src="img/photos/superior-a7i06131-hdr.webp" alt="Camera Superior ampia con letto matrimoniale e poltrone" loading="lazy" decoding="async">
           </div>
           <div class="scheda-corpo">
-            <h3 class="scheda-titolo">Suite dello Scrittore</h3>
-            <p class="scheda-meta">45 m² · 2–4 ospiti · salotto privato</p>
-            <p class="scheda-testo">L'antico studio del palazzo: salotto con camino, camera separata e bagno in marmo. Per soggiorni lunghi, o per raccontarli.</p>
+            <h3 class="scheda-titolo">Superior</h3>
+            <p class="scheda-meta">Circa 30 m² · 2 ospiti · letto matrimoniale · balcone</p>
+            <p class="scheda-testo">Più spazio e comfort per un soggiorno in coppia, con balcone, bagno privato, aria condizionata, minibar e macchina del caffè.</p>
             <div class="scheda-piede">
-              <p class="prezzo">da € 260 <small>/ notte</small></p>
+              <p class="prezzo">da € 123 <small>/ notte</small></p>
+              <a class="btn btn-outline btn-piccolo" href="contatti.html">Richiedi</a>
+            </div>
+          </div>
+        </article>
+        <article class="scheda animato"><a class="scheda-sottopagina" href="camera-deluxe.html" aria-label="Deluxe"></a>
+          <div class="scheda-img">
+            <img src="img/photos/deluxe-a7i06300-hdr-1.webp" alt="Letto matrimoniale nella camera Deluxe" loading="lazy" decoding="async">
+          </div>
+          <div class="scheda-corpo">
+            <h3 class="scheda-titolo">Deluxe</h3>
+            <p class="scheda-meta">Circa 30 m² · fino a 4 ospiti · letto matrimoniale · divano letto</p>
+            <p class="scheda-testo">Spazio, comfort e versatilità, con una zona soggiorno adatta a coppie che desiderano più spazio e a piccole famiglie.</p>
+            <div class="scheda-piede">
+              <p class="prezzo">da € 137 <small>/ notte</small></p>
+              <a class="btn btn-outline btn-piccolo" href="contatti.html">Richiedi</a>
+            </div>
+          </div>
+        </article>
+        <article class="scheda animato ritardo-1"><a class="scheda-sottopagina" href="camera-suite-damelia.html" aria-label="Suite D.Amelia"></a>
+          <div class="scheda-img">
+            <img src="img/photos/suite-a7i06524-hdr-1.webp" alt="Camera da letto e ingresso della Suite D.Amelia" loading="lazy" decoding="async">
+          </div>
+          <div class="scheda-corpo">
+            <h3 class="scheda-titolo">Suite D.Amelia</h3>
+            <p class="scheda-meta">Circa 45 m² · fino a 4 ospiti · camera e soggiorno</p>
+            <p class="scheda-testo">Una suite con letto matrimoniale e divano letto, ideale per soggiorni prolungati, famiglie e chi desidera ambienti separati.</p>
+            <div class="scheda-piede">
+              <p class="prezzo">da € 232 <small>/ notte</small></p>
+              <a class="btn btn-outline btn-piccolo" href="contatti.html">Richiedi</a>
+            </div>
+          </div>
+        </article>
+        <article class="scheda animato ritardo-2"><a class="scheda-sottopagina" href="camera-pentahouse.html" aria-label="Pentahouse"></a>
+          <div class="scheda-img">
+            <img src="img/photos/penthouse-e3egD6O0ZFdLu2ovhRHQ_original.webp" alt="Letto matrimoniale nella Pentahouse" loading="lazy" decoding="async">
+          </div>
+          <div class="scheda-corpo">
+            <h3 class="scheda-titolo">Pentahouse</h3>
+            <p class="scheda-meta">Circa 60 m² · fino a 6 ospiti · terzo piano esclusivo</p>
+            <p class="scheda-testo">Pensata per famiglie e gruppi: combina letti singoli o matrimoniali e divano letto, con spazio e privacy per restare insieme.</p>
+            <div class="scheda-piede">
+              <p class="prezzo">da € 364 <small>/ notte</small></p>
               <a class="btn btn-outline btn-piccolo" href="contatti.html">Richiedi</a>
             </div>
           </div>
