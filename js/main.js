@@ -124,6 +124,46 @@
     }
   }
 
+  /* ---------- Tema header su pagine con hero statica ---------- */
+  const heroStatico = apriSelettore(".hero-interna > .hero-img:not(.hero-slide)");
+  if (heroStatico && !carosello) {
+    const campionaTema = () => {
+      try {
+        const rect = heroStatico.getBoundingClientRect();
+        const iw = heroStatico.naturalWidth;
+        const ih = heroStatico.naturalHeight;
+        if (!iw || !ih || !rect.width || !rect.height) return;
+        const scala = Math.max(rect.width / iw, rect.height / ih);
+        const contenutoL = rect.left + (rect.width - iw * scala) / 2;
+        const contenutoT = rect.top + window.scrollY + (rect.height - ih * scala) / 2;
+        const lato = 72;
+        const cx = window.innerWidth / 2;
+        const cy = 37;
+        const sx = (cx - lato / 2 - contenutoL) / scala;
+        const sy = (cy - lato / 2 - contenutoT) / scala;
+        const sw = lato / scala;
+        const sh = lato / scala;
+        const tela = document.createElement("canvas");
+        tela.width = 24;
+        tela.height = 24;
+        const ctx = tela.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(heroStatico, sx, sy, sw, sh, 0, 0, 24, 24);
+        const dati = ctx.getImageData(0, 0, 24, 24).data;
+        let somma = 0;
+        for (let i = 0; i < dati.length; i += 4) {
+          somma += 0.2126 * dati[i] + 0.7152 * dati[i + 1] + 0.0722 * dati[i + 2];
+        }
+        const media = somma / (dati.length / 4);
+        document.body.dataset.heroTheme = media > 125 ? "light" : "dark";
+      } catch (errore) {
+        /* Canvas non leggibile (es. file://): resta il tema impostato nell'HTML. */
+      }
+    };
+    if (heroStatico.complete && heroStatico.naturalWidth) campionaTema();
+    else heroStatico.addEventListener("load", campionaTema, { once: true });
+    window.addEventListener("resize", () => window.requestAnimationFrame(campionaTema), { passive: true });
+  }
+
   const elementiAnimati = document.querySelectorAll(".animato");
   if (riduciMovimento) {
     elementiAnimati.forEach((el) => el.classList.add("visibile"));
