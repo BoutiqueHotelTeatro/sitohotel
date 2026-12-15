@@ -289,7 +289,8 @@ body[data-hero-theme="light"] .selettore-lingua a.attiva { border-bottom-color: 
   filter: drop-shadow(0 6px 26px rgba(0, 0, 0, .38));
   transition: opacity .3s;
 }
-/* Sulle foto chiare il logo passa alla versione nera, come l'header */
+/* Sulle foto chiare il logo passa alla versione nera (tema del logo,
+   che può differire da quello dell'header) */
 .hero-brand::after {
   content: "";
   position: absolute; inset: 0;
@@ -298,8 +299,8 @@ body[data-hero-theme="light"] .selettore-lingua a.attiva { border-bottom-color: 
   transition: opacity .35s;
   pointer-events: none;
 }
-body[data-hero-theme="light"] .hero-brand img { opacity: 0; }
-body[data-hero-theme="light"] .hero-brand::after { opacity: 1; }
+body[data-logo-theme="light"] .hero-brand img { opacity: 0; }
+body[data-logo-theme="light"] .hero-brand::after { opacity: 1; }
 .site-header.solido {
   background: var(--avorio);
   border-bottom: 1px solid rgba(22, 19, 20, .1);

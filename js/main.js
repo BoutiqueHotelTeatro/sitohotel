@@ -62,6 +62,9 @@
           });
           const temaHeader = immagine.dataset.headerTheme;
           if (temaHeader === "light" || temaHeader === "dark") document.body.dataset.heroTheme = temaHeader;
+          // Il logo può avere un tema suo (es. foto luminosa ma facciata scura dietro il logo)
+          const temaLogo = immagine.dataset.logoTheme || temaHeader;
+          if (temaLogo === "light" || temaLogo === "dark") document.body.dataset.logoTheme = temaLogo;
           attivo = indice;
         };
 
@@ -118,6 +121,8 @@
       document.addEventListener("visibilitychange", () => document.hidden ? ferma() : avvia());
       const temaIniziale = slide[attivo].dataset.headerTheme;
       if (temaIniziale === "light" || temaIniziale === "dark") document.body.dataset.heroTheme = temaIniziale;
+      const logoIniziale = slide[attivo].dataset.logoTheme || temaIniziale;
+      if (logoIniziale === "light" || logoIniziale === "dark") document.body.dataset.logoTheme = logoIniziale;
       avvia();
     } else {
       console.error("Il carosello deve contenere almeno una foto.");
